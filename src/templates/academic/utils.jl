@@ -73,7 +73,7 @@ function hfun_custom_taglist()::String
 
         pvd = pagevar(rpath, :date)
         if isnothing(pvd)
-            return Date(Dates.unix2datetime(stat(p * ".md").ctime))
+            pvd = Date(Dates.unix2datetime(stat(rpath * ".md").ctime))
         end
 
         # write some appropriate HTML
